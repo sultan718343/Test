@@ -1,0 +1,26 @@
+# spiral_art.py
+import turtle
+import colorsys
+
+# Set up screen
+screen = turtle.Screen()
+screen.bgcolor("black")
+screen.title("Colorful Spiral Fun!")
+
+# Create turtle
+t = turtle.Turtle()
+t.speed(0)
+turtle.colormode(255)
+
+# Generate a rainbow of colors
+colors = []
+for i in range(36):
+    color = colorsys.hsv_to_rgb(i/36, 1, 1)
+    colors.append((int(color[0]*255), int(color[1]*255), int(color[2]*255)))
+
+# Draw spiral
+for i in range(360):
+    t.pencolor(colors[i % 36])
+    t.width(i // 100 + 1)
+    t.forward(i * 2)
+    t.right(59
